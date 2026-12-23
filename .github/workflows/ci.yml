@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Giovanni Manzoni
 #
-# The checks too slow for a git hook, on every pull request into main. A pull request from a fork runs on a
-# GitHub-hosted machine, never on a self-hosted runner.
+# The checks too slow for a git hook, on every pull request into main, on GitHub-hosted machines (free for a
+# public repository).
 name: CI
 
 on:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   tests:
     name: tests
-    runs-on: ${{ github.event.pull_request.head.repo.fork && fromJSON('["ubuntu-latest"]') || github.event.pull_request.user.login == 'dependabot[bot]' && 'dependabot-ci' || fromJSON('["self-hosted","Linux","X64"]') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
