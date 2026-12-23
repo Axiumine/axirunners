@@ -2451,7 +2451,7 @@
             "uid": "${datasource}"
           },
           "expr": "github_api_rate_limit{owner=~\"$owner\"}",
-          "refId": "A",
+          "refId": "B",
           "editorMode": "code",
           "range": true,
           "instant": false,

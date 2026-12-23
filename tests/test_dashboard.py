@@ -42,6 +42,9 @@ def test_lint_finds_problems(tmp_path, capsys):
             },
         ]
     }
+    broken["panels"].append(
+        {**panel, "title": "c", "id": 2, "targets": [target, target], "gridPos": {"x": 0, "y": 9, "w": 2, "h": 2}}
+    )
     path = tmp_path / "broken.json"
     path.write_text(json.dumps(broken))
     assert lint_dashboard.main([str(path)]) == 1
@@ -49,6 +52,7 @@ def test_lint_finds_problems(tmp_path, capsys):
     for message in ("duplicate panel id 1", "outside the 24 columns", "b: overlaps a", "not $datasource"):
         assert message in out
     assert "unknown metric github_nothing_total" in out
+    assert "c: duplicate refId A" in out
     assert "github_runner_busy" not in out
 
 

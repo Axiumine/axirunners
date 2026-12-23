@@ -56,6 +56,8 @@ def lint(dashboard: dict) -> list[str]:
         taken.update(dict.fromkeys(cells, title))
         if panel["type"] == "row":
             continue
+        refs = [t["refId"] for t in panel["targets"]]
+        errors.extend(f"{title}: duplicate refId {ref}" for ref in sorted({r for r in refs if refs.count(r) > 1}))
         sources = [panel["datasource"], *(t["datasource"] for t in panel["targets"])]
         errors.extend(f"{title}: data source is not $datasource" for source in sources if source != DATASOURCE)
         names = [name for t in panel["targets"] for name in re.findall(METRIC, t["expr"])]
