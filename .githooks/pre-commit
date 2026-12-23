@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Giovanni Manzoni
 #
-# Pre-commit: ruff, the tests (100% line and branch coverage), licensing, the committed dashboard being what
-# build_dashboard.py makes (a test) and the dashboard lint. Checks the staged snapshot, not the working tree.
+# Pre-commit: ruff, the dashboard lint and licensing. Checks the staged snapshot, not the working tree.
+# The tests (100% line and branch coverage; one of them checks that the committed dashboard is what
+# build_dashboard.py makes) run in CI on every pull request: .github/workflows/ci.yml.
 #
 # Enable once per clone:  git config core.hooksPath .githooks
 set -eu
@@ -18,8 +19,6 @@ trap 'exit 130' HUP INT TERM
 git checkout-index --all --prefix="$tmp/tree/"
 cd "$tmp/tree"
 export PYTHONDONTWRITEBYTECODE=1
-# The coverage data must not land in the snapshot, where the licence check would find it.
-export COVERAGE_FILE="$tmp/coverage"
 # git exports these to hooks; in the snapshot, which is no repository, they must not point back at this one.
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
 
@@ -39,7 +38,6 @@ check() {
 
 check "ruff check" ruff check --no-cache --output-format concise .
 check "ruff format" ruff format --no-cache --check .
-check "tests" pytest -p no:cacheprovider -q
 check "dashboard lint" python -m tools.lint_dashboard axirunners-dashboard.json
 check "licensing" reuse --root . lint --quiet
 exit "$failed"
