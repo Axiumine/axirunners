@@ -3,6 +3,7 @@
   "title": "Axirunners | GitHub Actions Runners",
   "description": "Self-hosted runners, pending jobs and their history, from axirunners-exporter.",
   "tags": [
+    "Axiumine",
     "github",
     "ci"
   ],
@@ -2450,7 +2451,7 @@
             "uid": "${datasource}"
           },
           "expr": "github_api_rate_limit{owner=~\"$owner\"}",
-          "refId": "A",
+          "refId": "B",
           "editorMode": "code",
           "range": true,
           "instant": false,

@@ -479,7 +479,7 @@ def health_panels() -> list[dict]:
             "GitHub API requests left this hour",
             [
                 target(f"github_api_rate_limit_remaining{{{OWNER}}}", "left"),
-                target(f"github_api_rate_limit{{{OWNER}}}", "allowed per hour"),
+                target(f"github_api_rate_limit{{{OWNER}}}", "allowed per hour", ref="B"),
             ],
             "none",
             "GitHub sets this limit, not Axirunners. A GitHub App installation gets 5,000 requests per "
@@ -563,7 +563,7 @@ def build() -> dict:
         "uid": "axirunners",
         "title": "Axirunners | GitHub Actions Runners",
         "description": "Self-hosted runners, pending jobs and their history, from axirunners-exporter.",
-        "tags": ["github", "ci"],
+        "tags": ["Axiumine", "github", "ci"],
         "schemaVersion": 41,
         "editable": True,
         "graphTooltip": 1,
