@@ -563,7 +563,7 @@ def build() -> dict:
         "uid": "axirunners",
         "title": "Axirunners | GitHub Actions Runners",
         "description": "Self-hosted runners, pending jobs and their history, from axirunners-exporter.",
-        "tags": ["github", "ci"],
+        "tags": ["Axiumine", "github", "ci"],
         "schemaVersion": 41,
         "editable": True,
         "graphTooltip": 1,

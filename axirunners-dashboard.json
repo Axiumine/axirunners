@@ -3,6 +3,7 @@
   "title": "Axirunners | GitHub Actions Runners",
   "description": "Self-hosted runners, pending jobs and their history, from axirunners-exporter.",
   "tags": [
+    "Axiumine",
     "github",
     "ci"
   ],
