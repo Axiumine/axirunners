@@ -4,6 +4,8 @@
 
 # Axirunners
 
+[![Grafana dashboard 26288](https://img.shields.io/badge/Grafana%20dashboard-26288-F46800?logo=grafana&logoColor=white)](https://grafana.com/grafana/dashboards/26288-axirunners-github-actions-runners/)
+
 **Axirunners puts your GitHub Actions runners in Grafana.** See which self-hosted runners are busy or offline, which jobs are waiting, **why** each one waits, and how long jobs
 queue and run. A small Prometheus exporter and a Grafana dashboard.
 
