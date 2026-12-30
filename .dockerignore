@@ -1,3 +1,5 @@
 *
 !axirunners_exporter
+!pyproject.toml
+!uv.lock
 **/__pycache__
