@@ -175,6 +175,9 @@ tools/demo_stack.sh up                # Prometheus and Grafana with invented dat
 promtool test rules alerts/axirunners.test.yml
 ```
 
+CI scans the image and the repository with Trivy (`tools/scan.sh`) on pull requests, on main, before a release is
+published and every Monday. A finding that has a fixed release fails the run.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE). Copyright (C) 2026 Giovanni Manzoni.
