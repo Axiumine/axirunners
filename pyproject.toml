@@ -5,15 +5,16 @@
 
 [project]
 name = "axirunners"
-version = "0.1.1"
+version = "0.1.2"
 requires-python = ">=3.12"
 dependencies = [
     "prometheus-client>=0.20",
-    "pyjwt[crypto]>=2.10",
 ]
 
 [dependency-groups]
 dev = [
+    # Only the tests use it: they check the token that openssl signed.
+    "pyjwt[crypto]>=2.15",
     "pytest>=9.1",
     "pytest-cov>=7.1",
     "pyyaml>=6",
@@ -23,8 +24,8 @@ dev = [
 
 [tool.uv]
 package = false
-# prometheus-client is the version Alpine 3.23 ships (the reference deployment). pyjwt and cryptography are not:
-# the versions Alpine ships have public advisories, so the tests take the fixed releases.
+# prometheus-client is the version Alpine 3.23 ships (the reference deployment). pyjwt and cryptography are test
+# tools only, held at releases with no public advisory.
 constraint-dependencies = [
     "cryptography>=50.0.0",
     "prometheus-client==0.20.0",

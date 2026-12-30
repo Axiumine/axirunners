@@ -28,7 +28,7 @@ api=$(sed -n 's/^export GITHUB_API_URL=//p' "$S/exporter.env")
 wget -q -T 15 -O /dev/null "${api:-https://api.github.com}/meta" || fail "this server cannot reach the GitHub API"
 "$P" check rules "$S/axirunners.rules.yml" >/dev/null || fail "promtool rejects the alert rules"
 
-apk add -q --no-progress python3 py3-prometheus-client py3-jwt py3-cryptography || fail "apk add failed"
+apk add -q --no-progress openssl python3 py3-prometheus-client || fail "apk add failed"
 id axirunners >/dev/null 2>&1 || {
     addgroup -S axirunners
     adduser -S -D -H -h /var/empty -s /sbin/nologin -G axirunners axirunners

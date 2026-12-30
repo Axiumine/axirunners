@@ -2,11 +2,12 @@
 # Copyright (C) 2026 Giovanni Manzoni
 """Who is watched: every installation of a GitHub App, or the orgs named for a token."""
 
+import base64
+import json
+import subprocess
 import threading
 from collections.abc import Callable
 from dataclasses import dataclass
-
-import jwt
 
 from .client import Client, Transport
 from .model import parse_time
@@ -41,11 +42,36 @@ def token_accounts(
     return lambda: accounts
 
 
+def _base64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def _app_token(claims: dict, key_file: str) -> str:
+    """The App's RS256 token, signed by the openssl command.
+
+    Signing is all the exporter needs, so no JWT or cryptography library is shipped.
+    """
+    header = {"alg": "RS256", "typ": "JWT"}
+    signed = ".".join(_base64url(json.dumps(part, separators=(",", ":")).encode()) for part in (header, claims))
+    # "pass:" makes an encrypted key fail instead of asking for its passphrase.
+    done = subprocess.run(
+        ["openssl", "dgst", "-sha256", "-binary", "-sign", key_file, "-passin", "pass:"],
+        input=signed.encode("ascii"),
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    if done.returncode:
+        reason = done.stderr.decode(errors="replace").strip()
+        raise RuntimeError(f"openssl cannot sign with {key_file}: {reason}")
+    return f"{signed}.{_base64url(done.stdout)}"
+
+
 class AppAccounts:
     def __init__(
         self,
         app_id: str,
-        private_key: str,
+        key_file: str,
         base_url: str,
         transport: Transport,
         clock: Callable[[], float],
@@ -53,7 +79,7 @@ class AppAccounts:
         max_per_hour: int = 0,
     ):
         self._app_id = app_id
-        self._key = private_key
+        self._key_file = key_file
         self._base_url = base_url
         self._transport = transport
         self._clock = clock
@@ -78,7 +104,7 @@ class AppAccounts:
     def _jwt(self) -> str:
         now = int(self._clock())
         claims = {"iat": now - 60, "exp": now + 540, "iss": self._app_id}
-        return jwt.encode(claims, self._key, algorithm="RS256")
+        return _app_token(claims, self._key_file)
 
     def _account(self, number: int, owner: str, is_org: bool) -> Account:
         lock = threading.Lock()
