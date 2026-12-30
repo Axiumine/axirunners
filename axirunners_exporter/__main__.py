@@ -31,9 +31,16 @@ def build(
     clock=time.time,
 ) -> Collector:
     if config.app_id:
-        key = Path(config.app_key_file).read_text(encoding="utf-8")
+        # An unreadable key stops the start, not the first poll.
+        Path(config.app_key_file).read_bytes()
         accounts = AppAccounts(
-            config.app_id, key, config.api_url, transport, clock, config.slow_interval, config.max_requests_per_hour
+            config.app_id,
+            config.app_key_file,
+            config.api_url,
+            transport,
+            clock,
+            config.slow_interval,
+            config.max_requests_per_hour,
         )
     else:
         accounts = token_accounts(

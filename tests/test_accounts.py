@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Giovanni Manzoni
 import jwt
+import pytest
 from conftest import app_accounts
 
 from axirunners_exporter.accounts import AppAccounts, token_accounts
@@ -33,6 +34,15 @@ def test_app_lists_installations(world, rsa_key):
     # Later it is, and the clients (with their caches) are kept.
     world.clock.now += 600
     assert provider()[0].client is accounts[0].client
+
+
+def test_a_key_openssl_cannot_use(world, tmp_path):
+    key = tmp_path / "key.pem"
+    key.write_text("not a key")
+    provider = AppAccounts("42", str(key), API, world.fake, world.clock, 600)
+    with pytest.raises(RuntimeError, match="openssl cannot sign"):
+        provider()
+    assert not world.fake.calls
 
 
 def test_app_signs_and_renews_tokens(world, rsa_key):

@@ -100,7 +100,7 @@ SSH_PORT=22 deploy/install-prometheus-vm.sh user@prometheus.example APP_ID path/
 ```
 
 **systemd:** see [deploy/axirunners-exporter.service](deploy/axirunners-exporter.service). Needs Python 3.12,
-`prometheus_client` and `PyJWT` with `cryptography`.
+`prometheus_client` and the `openssl` command.
 
 ### 3. Prometheus and Grafana
 

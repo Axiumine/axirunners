@@ -54,8 +54,8 @@ def world():
 
 
 @pytest.fixture(scope="session")
-def rsa_key():
-    """(private PEM, public key) for App logins."""
+def rsa_key(tmp_path_factory):
+    """(private key file, public key) for App logins."""
     from cryptography.hazmat.primitives import serialization
     from cryptography.hazmat.primitives.asymmetric import rsa
 
@@ -63,7 +63,9 @@ def rsa_key():
     private = key.private_bytes(
         serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()
     )
-    return private.decode(), key.public_key()
+    path = tmp_path_factory.mktemp("app") / "key.pem"
+    path.write_bytes(private)
+    return str(path), key.public_key()
 
 
 def app_accounts(fake, clock, rsa_key, interval=600):

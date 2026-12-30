@@ -48,12 +48,10 @@ def test_serves_until_stopped():
 
 
 @pytest.mark.parametrize("app", [True, False])
-def test_build(app, world, rsa_key, tmp_path):
+def test_build(app, world, rsa_key):
     env = {"GITHUB_API_URL": API, "GITHUB_TOKEN": "t", "GITHUB_ORGS": "acme"}
     if app:
-        key = tmp_path / "key.pem"
-        key.write_text(rsa_key[0])
-        env = {"GITHUB_API_URL": API, "GITHUB_APP_ID": "42", "GITHUB_APP_PRIVATE_KEY_FILE": str(key)}
+        env = {"GITHUB_API_URL": API, "GITHUB_APP_ID": "42", "GITHUB_APP_PRIVATE_KEY_FILE": rsa_key[0]}
     registry = CollectorRegistry()
     with ThreadPoolExecutor(2) as executor:
         collector = build(load(env), registry, executor, world.fake, world.clock)
