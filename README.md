@@ -167,7 +167,7 @@ In Grafana: **Dashboards → New → Import**, upload
 
 ```sh
 git config core.hooksPath .githooks   # pre-commit: ruff, dashboard lint, REUSE
-uv run pytest                         # 100% line and branch coverage; CI runs it on every pull request
+uv run pytest                         # 100% line and branch coverage; CI runs it on pull requests and on main
 uv run build_dashboard.py             # edit build_dashboard.py, never the JSON
 tools/demo_stack.sh up                # Prometheus and Grafana with invented data, http://127.0.0.1:19505
 promtool test rules alerts/axirunners.test.yml

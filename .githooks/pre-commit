@@ -4,7 +4,7 @@
 #
 # Pre-commit: ruff, the dashboard lint and licensing. Checks the staged snapshot, not the working tree.
 # The tests (100% line and branch coverage; one of them checks that the committed dashboard is what
-# build_dashboard.py makes) run in CI on every pull request: .github/workflows/ci.yml.
+# build_dashboard.py makes) run in CI on every pull request and every push to main: .github/workflows/ci.yml.
 #
 # Enable once per clone:  git config core.hooksPath .githooks
 set -eu

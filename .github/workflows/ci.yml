@@ -1,20 +1,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Giovanni Manzoni
 #
-# The checks too slow for a git hook, on every pull request into main, on GitHub-hosted machines (free for a
-# public repository).
+# The checks too slow for a git hook, on every pull request into main and every push to main (two pull requests
+# that pass alone can break main together), on GitHub-hosted machines (free for a public repository).
 name: CI
 
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   tests:
